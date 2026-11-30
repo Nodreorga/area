@@ -317,7 +317,7 @@ Another important factor in our decision is the team's existing knowledge of Nes
 
 finaly, NestJS was selected because it best matches our project's technical requirements while allowing us to take advantage of the team's existing skills.
 
-## 16. Official Documentation and References
+## 15. Official Documentation and References
 - **NestJS:** [Official NestJS Documentation](https://docs.nestjs.com/)
 - **FastAPI:** [Official FastAPI Documentation](https://fastapi.tiangolo.com/)
 - **Rust:** [Official Rust Website](https://rust-lang.org/)

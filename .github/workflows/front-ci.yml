@@ -1,4 +1,4 @@
-name: Front CI
+name: Front_CI
 
 on:
   push:
@@ -39,7 +39,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
+        with:
+          node-version: 24,
+          cache: npm,
+          cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm run build
 
@@ -51,7 +54,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
+        with:
+          node-version: 24,
+          cache: npm,
+          cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm run lint -- --deny-warnings
 
@@ -63,6 +69,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
+        with:
+          node-version: 24,
+          cache: npm,
+          cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm test
+
+  report:
+    needs: [changes, build, lint, test]
+    if: always() && github.event_name == 'pull_request'
+    permissions:
+      pull-requests: write
+      issues: write
+    uses: ./.github/workflows/pr-report.yml
+    with:
+      title: Front CI
+      marker: front
+      results: >-
+        [["Build","tsc + vite build","${{ needs.build.result }}"],
+        ["Lint","oxlint --deny-warnings","${{ needs.lint.result }}"],
+        ["Test","vitest run","${{ needs.test.result }}"]]

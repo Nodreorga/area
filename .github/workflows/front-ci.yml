@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm,
+          cache: npm
           cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm run build
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm,
+          cache: npm
           cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm run lint -- --deny-warnings
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm,
+          cache: npm
           cache-dependency-path: front/package-lock.json
       - run: npm ci
       - run: npm test

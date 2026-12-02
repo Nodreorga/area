@@ -7,53 +7,62 @@ on:
       - ".github/workflows/front-ci.yml"
   pull_request:
     branches: [develop, main]
-    path:
-      - "front/**"
-      - ".github/workflows/front-ci.yml"
+
+permissions:
+  contents: read
+  pull-requests: read
 
 concurrency:
   group: front-ci-${{ github.ref }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    working-directory: front
-
 jobs:
-  build:
+  changes:
     runs-on: ubuntu-latest
+    outputs:
+      front: ${{ steps.filter.outputs.front }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            front:
+              - 'front/**'
+              - '.github/workflows/front-ci.yml'
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.front == 'true'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: front } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: front/package-lock.json
+        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
       - run: npm ci
       - run: npm run build
 
   lint:
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.front == 'true'
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: front } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: front/package-lock.json
+        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
       - run: npm ci
       - run: npm run lint -- --deny-warnings
 
   test:
-    if: github.event_name == 'pull_request'
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.front == 'true'
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: front } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: front/package-lock.json
+        with: { node-version: 24, cache: npm, cache-dependency-path: front/package-lock.json }
       - run: npm ci
       - run: npm test

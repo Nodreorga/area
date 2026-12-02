@@ -1,12 +1,9 @@
-import React from 'react';
-import { Page } from './pages/page';
+import { Center, Title } from '@mantine/core';
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <Page />
-    </div>
+    <center h="100vh">
+        <Title>Hello World</Title>
+    </center>
   );
 }
-
-export default App;

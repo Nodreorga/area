@@ -16,7 +16,6 @@ jobs:
         run: exit 0
 
   check_build:
-    needs: verify_repo
     runs-on: ubuntu-latest
     steps:
       - name: Copy the repository
@@ -52,7 +51,9 @@ jobs:
   #       timeout-minutes: 2
 
   push_to_mirror:
-    needs: verify_repo
+    needs:
+      - verify_repo
+      - check_build
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
 

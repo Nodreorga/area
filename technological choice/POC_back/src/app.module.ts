@@ -3,6 +3,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { WebhookModule } from './webhook/webhooks.module';
+import { WorkflowsModule } from './workflows/workflows.module';
 
 
 @Module({
@@ -13,7 +15,9 @@ import { ThrottlerModule } from '@nestjs/throttler';
         limit: Number(process.env.THROTTLER_GLOBAL_LIMIT) || 6000,
       },
     ]),
-    AuthModule
+    AuthModule,
+    WebhookModule,
+    WorkflowsModule
   ],
   controllers: [AppController],
   providers: [AppService],

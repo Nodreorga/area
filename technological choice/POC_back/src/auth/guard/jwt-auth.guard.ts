@@ -17,6 +17,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
         if (isPublic) {
             return true;
         }
+        console.log(context.getArgByIndex(0))
         return super.canActivate(context);
     }
 }

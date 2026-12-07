@@ -15,7 +15,7 @@ import { ThrottlerGuard } from '@nestjs/throttler';
     PassportModule.register({ defaultStrategy: 'local' }),
     JwtModule.register({
       secret: process.env.JWT_SECRET ?? "missing",
-      signOptions: { expiresIn: Number(process.env.JWT_EXPIRES_IN) || 300 },
+      signOptions: { expiresIn: Number(process.env.JWT_EXPIRES_IN) || 300000 },
     }),
   ],
   controllers: [AuthController],

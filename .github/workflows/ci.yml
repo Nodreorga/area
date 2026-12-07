@@ -9,7 +9,7 @@ on:
 jobs:
 
   verify_repo:
-    if: ${{ vars.REPO_TARGET != '' && vars.TARGET_URL != '' && github.repository != vars.REPO_TARGET }}
+    if: ${{ vars.REPO_TARGET != '' && github.repository != vars.REPO_TARGET }}
     runs-on: ubuntu-latest
     steps:
       - name: Repository is correct; exiting
@@ -55,7 +55,6 @@ jobs:
     needs: verify_repo
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
-    environment: AREA
 
     steps:
         - name: Copy the repository

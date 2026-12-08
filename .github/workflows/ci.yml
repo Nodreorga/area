@@ -8,62 +8,64 @@ on:
 
 jobs:
 
-  verif_repo:
-    if: ${{ github.repository != vars.REPO_TARGET }}
+  verify_repo:
+    if: ${{ vars.REPO_TARGET != '' && github.repository != vars.REPO_TARGET }}
     runs-on: ubuntu-latest
     steps:
-      - name: the repository is correct
+      - name: Repository is correct; exiting
         run: exit 0
 
-  # check_build:
-    # needs: verif_repo
-    # runs-on: ubuntu-latest
-    # steps:
-      # - name: copie the repo
-        # uses: actions/checkout@v4
-        # with:
-          # fetch-depth: 0
+  check_build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      # - name: verif simple compilation
-        # run: docker compose up --build
-        # timeout-minutes: 2
+      - name: Check project build
+        run: docker compose up --build -d --wait
+        timeout-minutes: 5
+
+      - name: Show logs on failure
+        if: ${{ failure() }}
+        run: docker compose logs --no-color
+
+      - name: Cleanup
+        if: ${{ always() }}
+        run: docker compose down -v
 
   # unit_tests:
-  #   needs: verif_repo
+  #   needs: verify_repo
   #   runs-on: ubuntu-latest
-  #   image: node:26
-
+  #   defaults:
+  #     run:
+  #       working-directory: back
   #   steps:
-  #     - name: copie the repo
-  #       uses: actions/checkout@v4
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
   #       with:
-  #         fetch-depth: 0
-
-  #     - name: move to back
-  #       run: cd back
-
-  #     - name: install dependencies
-  #       run: npm ci
-
-  #     - name: run units test
-  #       run: npm run test
+  #         node-version: 22
+  #     - run: npm ci
+  #     - run: npm run test
   #       timeout-minutes: 2
 
   push_to_mirror:
-    needs: verif_repo
+    needs:
+      - verify_repo
+      - check_build
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
-    environment: AREA
 
     steps:
-        - name: copie the repo
+        - name: Copy the repository
           uses: actions/checkout@v4
           with:
             fetch-depth: 0
+            persist-credentials: false
 
-        - name: duplicate into target repository
+        - name: Duplicate into target repository
           uses: pixta-dev/repository-mirroring-action@v1
           with:
-            target_repo_url:
-              ${{ vars.TARGET_URL }}
-            ssh_private_key:
-              ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+            target_repo_url: ${{ vars.TARGET_URL }}
+            ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}

@@ -1,6 +1,6 @@
 import { Button, Checkbox, Group, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { api, tokenStore } from "../api/client.ts";
+import { api, tokenStore } from "../../api/client.ts";
 
 export default function Login() {
     const form = useForm({

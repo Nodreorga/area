@@ -109,7 +109,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description auth succeeded */
+            /** @description protected succeeded */
             201: {
                 headers: {
                     [name: string]: unknown;

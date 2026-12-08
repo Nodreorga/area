@@ -1,9 +1,13 @@
-import { Box, Title } from '@mantine/core';
+import { Routes, Route } from "react-router";
+
+import Login from "./pages/login.tsx"
+import Home from "./pages/page.tsx"
 
 export default function App() {
   return (
-    <Box component="main" h="100vh">
-        <Title>Hello World</Title>
-    </Box>
+    <Routes>
+        <Route path="/" element={<Home />}/>
+        <Route path="/login" element={<Login />}/>
+    </Routes>
   );
 }

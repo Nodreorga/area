@@ -8,7 +8,10 @@ export default function Login() {
 
     const form = useForm({
         mode: 'uncontrolled',
-        initialValues: { email: '', password: '' },
+        initialValues: {
+            email: '',
+            password: ''
+        },
         validate: {
             email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Invalid email'),
             password: (value) => (value.length > 0 ? null : 'Password required'),

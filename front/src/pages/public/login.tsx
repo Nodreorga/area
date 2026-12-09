@@ -1,8 +1,12 @@
 import { Button, Checkbox, Group, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { api, tokenStore } from "../../api/client.ts";
+//import { api, tokenStore } from "../../api/client.ts";
+import { useNavigate } from "react-router";
+import { auth } from "../../auth.tsx"
 
 export default function Login() {
+    const navigate = useNavigate();
+
     const form = useForm({
         mode: 'uncontrolled',
         initialValues: {
@@ -16,11 +20,12 @@ export default function Login() {
     });
 
     const handleSubmit = async (values: typeof form.values) => {
-        const { data, error } = await api.POST("/auth/login", { body: { email: values.email } });
-        if (error)
-            return;
-        tokenStore.set(data.access_token);
-        console.log("connected: ", data.user);
+        // const { data, error } = await api.POST("/auth/login", { body: { email: values.email } });
+        // if (error)
+        //     return;
+        // tokenStore.set(data.access_token);
+        auth.login("fake-token");
+        navigate("/dashboard", { replace: true });
     }
 
     return (

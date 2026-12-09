@@ -1,7 +1,9 @@
-import { AppShell, NavLink } from "@mantine/core";
+import { AppShell } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Header } from "./Header.tsx";
 import { Outlet } from "react-router";
+
+import { Header } from "./Header.tsx";
+import { NavBar } from "./NavBar.tsx";
 
 export function AppLayout() {
     const [opened, { toggle }] = useDisclosure();
@@ -16,10 +18,8 @@ export function AppLayout() {
                 <Header opened={opened} toggle={toggle}/>
             </AppShell.Header>
 
-            <AppShell.Navbar p="md">
-                <NavLink label="Dashboard" active />
-                <NavLink label="Profile" active />
-                <NavLink label="Settings" active />
+            <AppShell.Navbar p="xs">
+                <NavBar/>
             </AppShell.Navbar>
 
             <AppShell.Main>

@@ -1,4 +1,6 @@
 import { Burger, Group, Title, Button } from "@mantine/core";
+import { useNavigate } from "react-router";
+import { auth } from "../auth.tsx";
 
 interface HeaderProps {
     opened: boolean;
@@ -6,6 +8,7 @@ interface HeaderProps {
 }
 
 export function Header({ opened, toggle }: HeaderProps) {
+    const navigate = useNavigate();
     return (
         <Group h="100%" px="md" justify="space-between">
             <Group>
@@ -20,10 +23,10 @@ export function Header({ opened, toggle }: HeaderProps) {
             </Group>
 
             <Group gap="sm" visibleFrom="sm">
-                <Button component="a" href="/dashboard" variant="subtle">Dashboard</Button>
-                <Button component="a" href="/services" variant="subtle">Services</Button>
-                <Button component="a" href="/workflows" variant="subtle">Workflows</Button>
-                <Button>Sign In</Button>
+                <p>User Mail</p>
+                <Button color="red" onClick={() => { auth.logout(), navigate("/login") }}>
+                    logout
+                </Button>
             </Group>
         </Group>
     );

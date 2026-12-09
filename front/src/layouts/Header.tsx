@@ -1,6 +1,7 @@
 import { Burger, Group, Title, Button } from "@mantine/core";
 import { useNavigate } from "react-router";
 import { auth } from "../auth.tsx";
+import { LanguagePicker } from '../components/LanguagePicker.tsx';
 
 interface HeaderProps {
     opened: boolean;
@@ -23,6 +24,7 @@ export function Header({ opened, toggle }: HeaderProps) {
             </Group>
 
             <Group gap="sm" visibleFrom="sm">
+                <LanguagePicker />
                 <p>User Mail</p>
                 <Button color="red" onClick={() => {
                     auth.logout();

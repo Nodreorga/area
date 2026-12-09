@@ -1,0 +1,12 @@
+{
+  "sidebar": {
+    "dashboard": "Tableau de bord",
+    "services": "Services",
+    "workflows": "Automatisations",
+    "settings": "Paramètres"
+  },
+  "auth": {
+    "login": "Connection",
+    "welcome": "Bienvenue, {{name}} !"
+  }
+}

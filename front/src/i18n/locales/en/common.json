@@ -1,0 +1,12 @@
+{
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "services": "Services",
+    "workflows": "Workflows",
+    "settings": "Settings"
+  },
+  "auth": {
+    "login": "Login",
+    "welcome": "Welcome, {{name}} !"
+  }
+}

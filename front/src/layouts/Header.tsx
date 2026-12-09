@@ -24,7 +24,10 @@ export function Header({ opened, toggle }: HeaderProps) {
 
             <Group gap="sm" visibleFrom="sm">
                 <p>User Mail</p>
-                <Button color="red" onClick={() => { auth.logout(), navigate("/login") }}>
+                <Button color="red" onClick={() => {
+                    auth.logout();
+                    navigate("/login");
+                }}>
                     logout
                 </Button>
             </Group>
